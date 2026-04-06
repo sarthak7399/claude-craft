@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Notes Flow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .flow-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .box {
+            background: #fff;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .arrow {
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Claude Notes Interactive Flow</h1>
+
+    <div class="flow-container">
+        <div class="box" onclick="toggle('models')">
+            Overview of Models
+            <div id="models" class="hidden">
+                <ul>
+                    <li><b>Opus:</b> Deep reasoning, higher cost.</li>
+                    <li><b>Sonnet:</b> Balanced, strong coding.</li>
+                    <li><b>Haiku:</b> Fast, cost-efficient.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="arrow">➡️</div>
+
+        <div class="box" onclick="toggle('api')">
+            API Access Flow
+            <div id="api" class="hidden">
+                <p>Steps: Client → Server → Anthropic API → Response.</p>
+                <p>Includes tokenization, embedding, contextualization, generation.</p>
+            </div>
+        </div>
+
+        <div class="arrow">➡️</div>
+
+        <div class="box" onclick="toggle('requests')">
+            Making a Request
+            <div id="requests" class="hidden">
+                <p>Setup: install packages, store API key, load environment, create client.</p>
+                <p>Use <code>client.messages.create()</code> with model, max_tokens, and messages.</p>
+            </div>
+        </div>
+
+        <div class="arrow">➡️</div>
+
+        <div class="box" onclick="toggle('conversations')">
+            Multi-Turn Conversations
+            <div id="conversations" class="hidden">
+                <p>Claude has no memory. Maintain message history manually and send full conversation each time.</p>
+            </div>
+        </div>
+
+        <div class="arrow">➡️</div>
+
+        <div class="box" onclick="toggle('systemPrompts')">
+            System Prompts
+            <div id="systemPrompts" class="hidden">
+                <p>Customize Claude’s style/tone by assigning roles (e.g., math tutor).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggle(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+
+</html>
